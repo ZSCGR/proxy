@@ -1,0 +1,39 @@
+{
+    "rewrites": [
+        {
+            "source": "/",
+            "destination": "/api/edge?url=/"
+        },
+        {
+            "source": "/(https:|http:)/:site*",
+            "destination": "/api/edge?url=$1//:site"
+        },
+        {
+            "source": "/:site*/",
+            "destination": "/api/edge?url=http://:site/"
+        },
+        {
+            "source": "/:site*",
+            "destination": "/api/edge?url=http://:site"
+        }
+    ],
+    "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Access-Control-Allow-Headers",
+          "value": "*"
+        },
+        {
+          "key": "Access-Control-Allow-Methods",
+          "value": "DELETE,PUT,POST,GET,OPTIONS"
+        }
+      ]
+    }
+  ]
+}
